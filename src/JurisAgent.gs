@@ -1,8 +1,17 @@
 const JURISAGENT_CONFIG = {
   CASE_ID: 'C001',
   MAX_MODEL_CALLS: 3,
+  MAX_RECUPERACOES: 1,
   MAX_TASKS: 3,
-  SHEETS: ['CONFIG', 'PEDIDOS', 'DOCUMENTOS', 'TAREFAS', 'REGISTRO']
+  SHEETS: ['CONFIG', 'PEDIDOS', 'DOCUMENTOS', 'TAREFAS', 'REGISTRO'],
+  COMPONENTES: ['PERCEPCAO', 'PLANEJAMENTO', 'MEMORIA', 'RACIOCINIO', 'ACAO', 'COMUNICACAO', 'ADAPTACAO']
+};
+
+const JURISAGENT_FERRAMENTAS = {
+  RECUPERAR: 'recuperarTrechos',
+  REGISTRAR_TAREFAS: 'registrarTarefas',
+  REGISTRAR_AUDITORIA: 'registrar',
+  GERAR_RELATORIO: 'gerarRelatorio'
 };
 
 const DOCUMENTOS_BASE = {
@@ -79,24 +88,33 @@ function analisarPedido() {
   if (caso !== JURISAGENT_CONFIG.CASE_ID) {
     pedidos.getRange('D2').setValue('BLOQUEADO');
     pedidos.getRange('C2').setValue('Pedido recusado: o MVP aceita somente C001.');
-    registrar('ANALISAR', 'RECUSADO', 'Caso diferente de C001.');
+    registrar('PERCEPCAO', 'RECUSADO', 'Caso diferente de C001.');
     return;
   }
 
   if (!texto) {
     pedidos.getRange('D2').setValue('AGUARDANDO');
     pedidos.getRange('C2').setValue('Informe o pedido no campo B2.');
-    registrar('ANALISAR', 'INCOMPLETO', 'Pedido vazio.');
+    registrar('PERCEPCAO', 'INCOMPLETO', 'Pedido vazio.');
     return;
   }
 
+  pedidos.getRange('D2').setValue('PROCESSANDO');
   const modo = obterValorConfig('MODO') || 'SIMULADO';
   let resultado;
 
-  if (modo === 'REAL') {
-    resultado = analisarComAPI(caso, texto);
-  } else {
-    resultado = criarRespostaSimulada(caso);
+  try {
+    const contexto = recuperarTrechos(['DOC01', 'DOC02', 'DOC03', 'DOC04', 'DOC05', 'DOC06', 'DOC07', 'DOC08'], caso);
+    resultado = modo === 'REAL'
+      ? analisarComAPI(caso, texto, contexto)
+      : criarRespostaSimulada(caso);
+
+    resultado.tarefas = planejarTarefas(resultado.tarefas);
+  } catch (e) {
+    pedidos.getRange('D2').setValue('CONFERIR');
+    pedidos.getRange('C2').setValue('Análise não concluída. Confira o REGISTRO antes de repetir.');
+    registrar('ANALISAR', 'CONFERIR', String(e.message || e).substring(0, 300));
+    return;
   }
 
   pedidos.getRange('C2').setValue(resultado.resposta);
@@ -115,8 +133,21 @@ function analisarPedido() {
     ss.getSheetByName('TAREFAS').getRange(2, 1, linhas.length, 7).setValues(linhas);
   }
 
-  registrar('ANALISAR', modo === 'REAL' ? 'CHAMADA REAL EXECUTADA' : 'SIMULAÇÃO', resultado.resposta.substring(0, 300));
+  registrar('ANALISAR', modo === 'REAL' ? 'CHAMADA REAL EXECUTADA' : 'SIMULACAO', resultado.resposta.substring(0, 300));
   SpreadsheetApp.getUi().alert('Análise concluída em modo ' + modo + '. Revise as tarefas na aba TAREFAS.');
+}
+
+function planejarTarefas(tarefas) {
+  if (!Array.isArray(tarefas) || tarefas.length === 0) {
+    throw new Error('O planejamento não produziu tarefas verificáveis.');
+  }
+
+  return tarefas.slice(0, JURISAGENT_CONFIG.MAX_TASKS).map(function(tarefa) {
+    return {
+      texto: String(tarefa.texto || '').trim(),
+      fontes: Array.isArray(tarefa.fontes) ? tarefa.fontes.slice(0, JURISAGENT_CONFIG.MAX_RECUPERACOES + 1) : []
+    };
+  }).filter(function(tarefa) { return tarefa.texto && tarefa.fontes.length; });
 }
 
 function criarRespostaSimulada(caso) {
@@ -130,16 +161,20 @@ function criarRespostaSimulada(caso) {
   };
 }
 
-function analisarComAPI(caso, texto) {
+function analisarComAPI(caso, texto, contexto) {
   const propriedades = PropertiesService.getUserProperties();
   const chave = propriedades.getProperty('JURISAGENT_GEMINI_KEY');
   const modelo = obterValorConfig('MODELO');
 
   if (!chave || !modelo) throw new Error('Configure MODELO e a chave privada JURISAGENT_GEMINI_KEY antes do modo REAL.');
 
+  const contextoTexto = (contexto || []).map(function(d) {
+    return d.id + ' | ' + d.localizador + ' | ' + d.trecho;
+  }).join('\n');
+
   const corpo = {
-    systemInstruction: { parts: [{ text: 'Você é um sistema de apoio jurídico didático. Use somente C001 e os documentos recuperados. Diferencie registro, alegação, inferência e não verificado. Não invente fatos nem execute atos externos. Não tome decisões definitivas.' }] },
-    contents: [{ role: 'user', parts: [{ text: 'Caso: ' + caso + '\nPedido: ' + texto + '\nUse apenas os fatos do dossiê C001.' }] }]
+    systemInstruction: { parts: [{ text: 'Você é um sistema de apoio jurídico didático. Use somente C001 e o contexto recuperado. Diferencie registro, alegação, inferência e não verificado. Não invente fatos nem execute atos externos. Não tome decisões definitivas. Organize até três tarefas com documentos-fonte.' }] },
+    contents: [{ role: 'user', parts: [{ text: 'Caso: ' + caso + '\nPedido: ' + texto + '\nContexto autorizado:\n' + contextoTexto }] }]
   };
 
   const resposta = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modelo) + ':generateContent?key=' + encodeURIComponent(chave), {

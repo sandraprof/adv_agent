@@ -1,13 +1,29 @@
 # JurisAgent — MVP didático
 
-Implementação baseada no manual `Advocacia_Inteligente_JurisAgent_IPIT.pdf`, limitada ao caso sintético C001.
+Implementação baseada no manual `Advocacia_Inteligente_JurisAgent_IPIT.pdf`, limitada ao caso sintético C001 e alinhada aos componentes descritos pela IBM em “Componentes de agentes de IA”: percepção, planejamento, memória, raciocínio e decisão, ação e chamadas de ferramenta, comunicação e aprendizado/adaptação.
+
+Fonte de referência: https://www.ibm.com/br-pt/think/topics/components-of-ai-agents
+
+## Visão agêntica
+
+O projeto não pretende executar um agente jurídico autônomo. Ele demonstra como os componentes agênticos podem operar com limites, fontes controladas e supervisão humana:
+
+| Componente | Implementação no JurisAgent |
+|---|---|
+| Percepção e tratamento de entradas | Valida caso, pedido e configuração antes da análise. |
+| Planejamento e decomposição | Divide a revisão em até três tarefas verificáveis. |
+| Memória | Mantém contexto operacional nas abas da planilha e histórico em `REGISTRO`. |
+| Raciocínio e decisão | Classifica documentos, limita inferências e evita conclusões definitivas. |
+| Ação e chamado de ferramentas | Expõe somente recuperação de documentos, tarefas, registro e criação aprovada de relatório. |
+| Comunicação | Mostra respostas, estados e orientações na planilha e na interface do Apps Script. |
+| Aprendizado e adaptação | Os resultados são registrados e revisados por testes; o MVP não altera regras ou aprende automaticamente. |
 
 ## Estrutura
 
-- `src/JurisAgent.gs`: núcleo Apps Script para planilha, recuperação, tarefas, aprovação e relatório.
-- `docs/ARQUITETURA.md`: componentes, fluxo e limites.
-- `docs/GUIA_INSTALACAO.md`: configuração da planilha e execução segura.
-- `tests/MATRIZ_TESTES.md`: matriz de testes e resultados esperados.
+- `src/JurisAgent.gs`: núcleo Apps Script com fluxo agêntico controlado.
+- `docs/ARQUITETURA.md`: componentes, fluxos, ferramentas, memória e limites.
+- `docs/GUIA_INSTALACAO.md`: configuração segura da planilha e execução.
+- `tests/MATRIZ_TESTES.md`: matriz de testes dos componentes e fronteiras.
 - `appsscript.json`: configuração do projeto Apps Script.
 
 ## Instalação rápida
@@ -23,22 +39,38 @@ Implementação baseada no manual `Advocacia_Inteligente_JurisAgent_IPIT.pdf`, l
 ## Modos
 
 ### SIMULADO
-Não chama API nem cria documentos. Produz uma resposta fixa, registra tarefas pendentes e permite ensaiar estados.
+
+Não chama API externa nem cria documentos no Drive. Produz uma resposta didática fixa, registra tarefas pendentes e permite ensaiar estados.
 
 ### REAL
+
 Exige:
+
 - chave individual armazenada com `configurarChave`;
 - identificador de modelo compatível com Gemini em `CONFIG!B3`;
 - ID da pasta privada em `CONFIG!B4`;
+- recuperação limitada aos documentos C001;
 - confirmação humana antes da criação do relatório.
 
 A chave não deve ser digitada em células ou arquivos de evidência.
 
-## Limites
+## Política de segurança
 
 - Somente o caso C001.
 - Somente DOC01–DOC08 da base didática.
-- Até três tarefas pendentes.
+- Até três tarefas pendentes por análise.
 - Uma recuperação e um registro por execução.
 - Nenhum protocolo, assinatura, envio ou consulta livre.
+- Nenhuma ação externa automática.
+- Aprovação humana obrigatória para criação de documentos.
+- O modelo não recebe acesso direto ao Drive, à planilha ou à execução livre de funções.
 - A aprovação humana não substitui revisão profissional.
+
+## Estados
+
+- `AGUARDANDO`: aguardando revisão.
+- `SIMULADO`: execução didática sem documento remoto.
+- `PROCESSANDO`: análise ou chamada em andamento.
+- `GERADO`: relatório criado.
+- `CONFERIR`: verificar resultado após operação remota.
+- `BLOQUEADO`: caso ou entrada não autorizada.
