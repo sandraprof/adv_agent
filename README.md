@@ -18,6 +18,31 @@ O projeto não pretende executar um agente jurídico autônomo. Ele demonstra co
 | Comunicação | Mostra respostas, estados e orientações na planilha e na interface do Apps Script. |
 | Aprendizado e adaptação | Os resultados são registrados e revisados por testes; o MVP não altera regras ou aprende automaticamente. |
 
+## Capacitação para advogados
+
+Este projeto inclui uma formação completa de 8 horas baseada no manual `Advocacia_Inteligente_JurisAgent_IPIT.pdf`.
+
+A trilha ensina a:
+
+- diferenciar chatbot, workflow e agente;
+- compreender componentes agênticos, API, JSON e Harness;
+- configurar fontes e ferramentas controladas;
+- customizar prompts e tarefas sem remover controles;
+- revisar documentos e referências jurídicas;
+- testar falhas, riscos e aprovações humanas;
+- demonstrar o MVP por evidências.
+
+Consulte [`capacitacao/README.md`](capacitacao/README.md).
+
+Documentos principais:
+
+- [`capacitacao/PLANO-DOCENTE.md`](capacitacao/PLANO-DOCENTE.md)
+- [`capacitacao/GUIA-PARTICIPANTE.md`](capacitacao/GUIA-PARTICIPANTE.md)
+- [`capacitacao/ROTEIRO-LABORATORIOS.md`](capacitacao/ROTEIRO-LABORATORIOS.md)
+- [`capacitacao/MAPA-18-PRACTICAS.md`](capacitacao/MAPA-18-PRACTICAS.md)
+- [`capacitacao/slides/ROTEIRO-SLIDES.md`](capacitacao/slides/ROTEIRO-SLIDES.md)
+- [`capacitacao/avaliação/RUBRICA-IPIT.md`](capacitacao/avaliação/RUBRICA-IPIT.md)
+
 ## Estrutura por responsabilidade
 
 ```text
@@ -46,6 +71,16 @@ tests/
 
 dados/
 └── recursos/                 # Recursos de dados separados do código
+
+capacitacao/
+├── README.md                 # Visão geral da formação
+├── PLANO-DOCENTE.md          # Cronograma e facilitação
+├── GUIA-PARTICIPANTE.md      # Instruções e limites
+├── ROTEIRO-LABORATORIOS.md   # Laboratórios práticos
+├── MAPA-18-PRACTICAS.md      # Rastreabilidade das práticas
+├── slides/                   # Roteiro visual
+├── canvases/                 # Canvas do projeto
+└── avaliação/                # Rubrica e pitch
 ```
 
 - `appsscript.json`: configuração do projeto Apps Script.

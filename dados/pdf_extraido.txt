@@ -1,0 +1,1037 @@
+---PAGE 1---
+ADVOCACIA INTELIGENTE  /  IPIT 1
+FORMAÇÃO PROFISSIONAL • MANUAL E CADERNO DE PRÁTICAS
+Advocacia
+Inteligente
+Transformando a prática jurídica com
+inteligência artificial
+Desenvolvimento de agentes de IA aplicados à prática jurídica.
+8 horas 75% prática planejada 8 etapas IPIT
+On-line ou presencial Individual ou em grupos Iniciantes em IA
+01 Descoberta 02 Ideação 03 Solução 04 Tecnologia
+05 MVP 06 Arquitetura 07 Desenvolvimento 08 Pitch e finalização
+PROJETO INTEGRADOR
+JurisAgent — agente de apoio jurídico para recuperar trechos de um caso fictício, registrar
+propostas de tarefas e gerar relatório interno após revisão humana.
+Proposta didática adaptada do Docência Inteligente II. Metodologia IPIT — Ideathon Pedagógico de Inovação
+Tecnológica, autoria: Sandra Maria Pereira.
+Edição 1 • 02 de dezembro de 2026 • Material para revisão jurídica e teste institucional.
+---PAGE 2---
+ADVOCACIA INTELIGENTE  /  IPIT 2
+01 / ORIENTAÇÃO
+Como utilizar este manual
+O percurso conserva as oito etapas do IPIT e as 18 práticas do material de origem,
+reorganizadas para a advocacia brasileira. O núcleo é um agente limitado, não um advogado
+autônomo. A formação usa somente dados sintéticos e fontes públicas selecionadas.
+Parte Conteúdo
+1 Plano, modalidades, fundamentação e cronograma
+2 Oito etapas e roteiro de laboratórios
+3 Skills, dossiê, fontes e protocolo de conferência
+4 Arquitetura, configuração, código e testes
+5 Canvases, rubrica, avaliação e referências
+LIMITE DO PRODUTO
+O modelo pode solicitar recuperação de trechos e registro de até três tarefas pendentes. A
+criação de relatório é uma ação humana separada. O relatório implementado consolida
+tarefas aprovadas, não um parecer ou uma peça processual. O código não pesquisa tribunais
+na internet.
+O código foi verificado quanto à sintaxe JavaScript, mas não executado em uma conta Google
+real. A simulação não interpreta a solicitação: registra exemplos fixos. Não use o protótipo com
+clientes reais.
+---PAGE 3---
+ADVOCACIA INTELIGENTE  /  IPIT 3
+01 / PLANO
+Identificação e objetivos
+Campo Definição
+Público Advogados, equipes de apoio e estudantes de Direito sob orientação.
+Carga horária 480 minutos efetivos.
+Modalidade On-line síncrona ou presencial; individual ou em grupos.
+Pré-requisitos Navegador, conta autorizada, noções básicas de informática; sem programação
+prévia.
+Método IPIT, aprendizagem por projetos, documentação e avaliação por evidências.
+Produto JurisAgent — protótipo de apoio jurídico.
+Objetivo geral
+Desenvolver e testar um agente que organize informações documentais, recupere fontes
+cadastradas e proponha tarefas internas, preservando a revisão profissional.
+Objetivos específicos
+Distinguir chatbot, workflow e agente; estruturar prompts e skills; compreender API, JSON,
+Harness e Function Calling; verificar fontes; configurar ferramentas; documentar riscos,
+permissões e resultados; demonstrar o MVP com evidências.
+---PAGE 4---
+ADVOCACIA INTELIGENTE  /  IPIT 4
+01 / FACILITAÇÃO
+Quatro modalidades de oferta
+Formato Organização e evidência
+Presencial individual Um computador por participante; instrutor acompanha a execução e
+valida o pitch individual.
+Presencial em grupos Duplas ou trios, alternando operador, revisor jurídico e documentador.
+Cada integrante demonstra uma ação.
+On-line individual Videoconferência síncrona e compartilhamento de tela opcional, sem
+exibir credenciais. Orientação e feedback individuais.
+On-line em grupos Salas simultâneas, pasta de evidências por equipe, checkpoints e
+demonstração final. Cada integrante usa cópia própria do script.
+Para grupos, sugerem-se até 20 participantes por instrutor; acima disso, monitor técnico. Oito
+horas podem ser oferecidas em um dia ou em dois encontros de quatro horas, mantendo
+sequência e entregáveis. No formato on-line, compartilhar apenas telas e documentos do
+laboratório. Não compartilhar chaves ou instalar acesso remoto.
+AVALIAÇÃO E ACESSIBILIDADE
+Individual: diário e demonstração próprios. Grupo: produto coletivo e breve registro de
+contribuição individual. Ofereça material antecipado, legendas quando disponíveis, instruções
+textuais e pausas fora da carga efetiva.
+---PAGE 5---
+ADVOCACIA INTELIGENTE  /  IPIT 5
+01 / CRONOGRAMA
+Oito horas de formação
+Horário Etapa Teoria Prática
+08:00–08:30 Descoberta 10 20
+08:30–09:00 Ideação 10 20
+09:00–09:30 Solução 10 20
+09:30–10:30 Tecnologia 40 20
+10:30–11:00 MVP 5 25
+11:00–12:00 Arquitetura 25 35
+12:00–13:00 Almoço 0 0
+13:00–16:15 Desenvolvimento 15 180
+16:15–17:00 Pitch e finalização 5 40
+Total 480 min 120 360
+Teoria: 120 min (25%). Prática guiada, demonstrações e projeto: 360 min (75%). O almoço não
+integra a carga horária. Em dois encontros, o primeiro encerra na Arquitetura; o segundo
+começa no Desenvolvimento.
+REGRA DE TEMPO
+As 18 práticas são agrupadas em exercícios, demonstrações e extensões. Não somar o tempo
+original de cada prática ao cronograma. Priorizar recuperação, registro pendente, revisão e
+relatório.
+---PAGE 6---
+ADVOCACIA INTELIGENTE  /  IPIT 6
+01 / RASTREABILIDADE
+As 18 práticas adaptadas
+Nº Origem (PDF p. 5) Aplicação jurídica
+1 Diagnóstico Diagnóstico jurídico
+2 Contexto Fonte e contexto
+3 Plano de aula Plano de análise
+4 Atividade Minuta preliminar
+5 Adaptação Linguagem clara
+6 Turma de teste Ambiente de teste
+7 Rascunho/agendamento Gestão de minutas e tarefas
+8 Reutilização Reuso de modelos
+9 Documento Documento interno
+10 Formulário Coleta fictícia
+11 NotebookLM Consulta a fontes
+12 Central Central jurídica
+13 Planejamento em planilha Cronologia e tarefas
+14 Apps Script Harness
+15 Conexão Classroom Recuperação documental
+16 Criação em lote Relatório supervisionado
+17 Testes Matriz de testes
+18 Assistente Identidade do agente
+Fonte: Docência Inteligente II, pp. 5 e 14–24. As correspondências são adaptações didáticas, não prescrições do IPIT.
+---PAGE 7---
+ADVOCACIA INTELIGENTE  /  IPIT 7
+01 / FUNDAMENTOS
+Referencial jurídico e ético
+A formação destina-se à advocacia privada brasileira. A atuação de magistrados, servidores e
+outros órgãos exige adaptação às suas normas próprias.
+Referência Aplicação
+Lei 8.906/1994, arts. 1º, 3º e 34, VII Atividades privativas, habilitação e dever de sigilo.
+Código de Ética e Disciplina da OAB, arts.
+35–38
+Sigilo profissional e suas hipóteses excepcionais.
+Recomendações CFOAB, 13/11/2024 Orientações de uso ético de IA generativa; não equivalem a
+lei.
+LGPD, arts. 6º, 7º, 11, 33 e 46 Princípios, bases legais, dados sensíveis, transferências
+internacionais e segurança.
+CPC, arts. 5º, 77, 489, 926 e 927 Boa-fé, deveres processuais e estudo de fundamentação e
+precedentes.
+Resolução CNJ 615/2025 e alteração do art.
+15 em 2026
+Governança de IA no Judiciário; não transpor
+automaticamente para escritórios privados.
+Consentimento não é a única base legal. A base legal não elimina o dever de sigilo ou a
+necessidade de avaliar fornecedor, retenção, acesso e transferência de dados. Antes de uso
+real, submeter o fluxo à avaliação jurídica e de segurança.
+---PAGE 8---
+ADVOCACIA INTELIGENTE  /  IPIT 8
+01 / TERMINOLOGIA
+Precisão terminológica
+Evitar Preferir
+Robô advogado Sistema de apoio jurídico
+Prova validada pela IA Elemento documental identificado para análise
+Fato comprovado pela IA Informação constante de documento
+Jurisprudência gerada Referência recuperada, sujeita à conferência
+Petição pronta Minuta sujeita à revisão
+Prazo garantido Indicação preliminar, não validada
+Parecer automático Subsídios para análise profissional
+Sistema LGPD compliant Sistema sujeito à avaliação de conformidade
+Memória autônoma Configuração persistida e recuperação delimitada
+Distinguir dado, informação, alegação, inferência e conclusão jurídica. Documento existente
+não comprova automaticamente autenticidade, integridade ou veracidade. A revisão humana
+verifica conteúdo, pertinência e fundamento, não apenas a aparência do texto.
+---PAGE 9---
+ADVOCACIA INTELIGENTE  /  IPIT 9
+ETAPA 01 • 30 MIN
+Descoberta
+10 min de fundamentos; 20 min de investigação e seleção do problema.
+Prática 1 | Diagnóstico da rotina jurídica
+Entrada: Cinco tarefas descritas sem informações de clientes.
+Execução: Liste frequência, duração estimada, risco e necessidade de julgamento. Compare
+alternativas com colega ou instrutor. Delimite uma dor.
+Evidência: Canvas com problema, contexto e evidência.
+Validação: A necessidade é independente da ferramenta escolhida.
+INSTRUÇÃO PARA EXPERIMENTAR
+Minha rotina jurídica inclui [tarefas sem dados pessoais]. Classifique por frequência, esforço,
+risco e necessidade de avaliação profissional. Sugira oportunidades de apoio tecnológico sem
+inventar evidências.
+ENTREGÁVEL IPIT
+Problema delimitado e resultado desejado. Exemplo: dificuldade em localizar divergências
+entre documentos de um caso contratual fictício.
+---PAGE 10---
+ADVOCACIA INTELIGENTE  /  IPIT 10
+ETAPA 02 • 30 MIN
+Ideação
+10 min de técnica; 20 min de comparação e priorização.
+Alternativa Impacto 1–5 Esforço 1–5 Risco
+Resumo em chat 3 1 Médio
+Recuperação e tarefas 5 3 Controlável no teste
+Protocolo automático 2 5 Excluído
+Os valores são exemplos, não medições. Gere pelo menos três ideias; considere privacidade,
+custo e viabilidade. Escolha uma alternativa e justifique sua proposta de valor.
+PROMPT
+Sugira cinco soluções para [problema]. Compare impacto, esforço, risco, custo e supervisão.
+Exclua atos profissionais autônomos e indique uma opção demonstrável em oito horas.
+ENTREGÁVEL IPIT
+Matriz de priorização e proposta de valor.
+---PAGE 11---
+ADVOCACIA INTELIGENTE  /  IPIT 11
+ETAPA 03 • 30 MIN
+Solução
+10 min de modelagem; 20 min de protótipo e feedback.
+Passo Interação
+1 Profissional seleciona C001 e escreve pedido.
+2 Modelo solicita recuperação de IDs cadastrados.
+3 Harness valida e retorna trechos.
+4 Modelo propõe tarefas com referências.
+5 Profissional confere originais, aprova e confirma.
+6 Script cria relatório de tarefas ou simula; registro identifica resultado.
+Desenhe as abas e o caminho alternativo para falta de documento, pedido incompleto e
+cancelamento. Teste com colega ou instrutor.
+ENTREGÁVEL IPIT
+Fluxograma atual e proposto, protótipo, feedback e ajuste.
+---PAGE 12---
+ADVOCACIA INTELIGENTE  /  IPIT 12
+ETAPA 04 • 60 MIN
+Tecnologia — fundamentos
+40 min de conceitos; 20 min de experimentação.
+Conceito Aplicação
+LLM / token Modelo de linguagem; unidade de processamento.
+Contexto / memória Entradas disponíveis e informação persistida; não equivalem a
+verdade.
+System prompt / skill Instruções centrais e procedimentos reutilizáveis.
+Harness Código que coordena modelo, validação e ferramentas.
+Function Calling / API / JSON Solicitação estruturada de função; interface; representação de dados.
+RAG / embeddings Recuperação de informação para fundamentar geração; representação
+numérica. MVP usa busca por IDs, sem vetor.
+Guardrails Limites implementados em código e procedimentos.
+Prompt injection Conteúdo tenta desviar instruções; fonte não é autoridade operacional.
+Human-in-the-loop Intervenção e autorização humana.
+O modelo não executa funções por si: a aplicação decide e registra a execução. A recuperação
+de trechos por ID é uma forma elementar de recuperação; não constitui busca semântica.
+---PAGE 13---
+ADVOCACIA INTELIGENTE  /  IPIT 13
+ETAPA 04 / PRÁTICA
+Fonte, contexto e verificação
+Prática 2 | Comparar respostas com e sem fonte
+Entrada: DOC01 e DOC02 do dossiê.
+Execução: Pergunte a data de entrega sem fonte; repita com os dois documentos; compare.
+Confira cláusulas e identifique a prorrogação.
+Evidência: Tabela de diferenças e referência ao aditivo.
+Validação: O prazo contratual é 22/03/2026 no caso fictício; não confundir com prazo
+processual.
+INSTRUÇÃO PARA EXPERIMENTAR
+Use apenas DOC01 e DOC02. Identifique a data originalmente pactuada, a alteração e a
+cláusula de origem. Se faltar informação, declare a lacuna.
+Decisão tecnológica
+Gemini API (modelo), Apps Script (Harness), Planilhas (interface), Drive/Docs (relatório).
+NotebookLM e Forms são demonstrações. Registre custo, quota, autorizações e condições de
+dados.
+ENTREGÁVEL IPIT
+Stack justificada, riscos e referências de origem.
+---PAGE 14---
+ADVOCACIA INTELIGENTE  /  IPIT 14
+ETAPA 05 • 30 MIN
+MVP — agente mínimo viável
+Prioridade Escopo
+Essencial Caso sintético C001; recuperação por ID; até três propostas com fontes;
+aprovação explícita; relatório interno de tarefas; log.
+Prática manual Cronologia detalhada, inventário, minuta, análise de jurisprudência e revisão.
+Extensão Busca semântica, leitura automática de PDF, conectores de pesquisa,
+multiagentes.
+Excluído Casos reais, protocolo, assinatura, mensagens a clientes, prazos definitivos,
+decisões autônomas.
+Critérios: recuperar somente IDs conhecidos; rejeitar outro caso; produzir tarefas pendentes;
+aprovar duas e deixar uma pendente; gerar relatório apenas após confirmação; não repetir lote
+processado; diferenciar simulação e execução real.
+ENTREGÁVEL IPIT
+Canvas MVP com critérios de sucesso verificáveis e exclusões.
+---PAGE 15---
+ADVOCACIA INTELIGENTE  /  IPIT 15
+ETAPA 06 • 60 MIN
+Arquitetura — fluxo e fronteiras
+25 min de arquitetura; 35 min de dados e backlog.
+Componente Responsabilidade
+PEDIDOS Caso C001 e pedido fictício.
+Gemini API Solicita ferramenta ou responde; não controla permissões.
+Harness Valida argumentos, limita rodadas e ferramentas.
+BASE Trechos sintéticos e referências públicas incorporados ao código.
+TAREFAS Propostas PENDENTE; revisão e aprovação humanas.
+Docs / Drive Cria relatório de tarefas em pasta privada de teste mediante confirmação.
+REGISTRO Operações e estados; não registra chave.
+Fluxo: pedido → modelo → recuperação por ID → retorno ao modelo → registro pendente →
+confirmação humana → relatório → conferência.
+FRONTEIRA
+O script aceita apenas C001, mas confia no operador e no editor da planilha. Não é controle
+de acesso robusto multiusuário. Não utilizar dados reais.
+---PAGE 16---
+ADVOCACIA INTELIGENTE  /  IPIT 16
+ETAPA 06 / DADOS
+Central jurídica e permissões
+Aba implementada Campos
+CONFIG Chave, Valor: MODO, MODELO, PASTA_TESTE
+PEDIDOS Caso, Pedido, Resposta
+DOCUMENTOS Documento, Localizador, Data, Trecho (espelho didático; base ativa no
+código)
+TAREFAS ID, Caso, Texto, Fontes, Aprovação, Status, ID relatório
+REGISTRO Data, Operação, Resultado
+As abas CASOS, FONTES, CRONOLOGIA, ANÁLISES e MINUTAS da arquitetura ampliada são
+fichas manuais ou extensões; não fazem parte da implementação mínima.
+Ferramenta Permissão
+recuperarTrechos Somente IDs C001 da base fixa.
+registrarTarefas Até três tarefas pendentes; IDs existentes.
+relatorio Somente operador humano, após confirmação.
+Enviar, protocolar, assinar Não implementado.
+ENTREGÁVEL IPIT
+Modelo de dados, matriz de permissões, backlog: preparar, simular, recuperar, registrar,
+revisar, gerar, testar, documentar.
+---PAGE 17---
+ADVOCACIA INTELIGENTE  /  IPIT 17
+ETAPA 07 • 195 MIN
+Roteiro do laboratório
+Horário Laboratório Min
+13:00–13:20 Identidade e instruções 20
+13:20–13:40 Contexto e documentos 20
+13:40–14:10 Skills jurídicas 30
+14:10–14:30 Central de controle 20
+14:30–15:00 Harness e API 30
+15:00–15:30 Recuperação e fontes 30
+15:30–15:50 Relatório supervisionado 20
+15:50–16:15 Testes e documentação 25
+15 minutos de orientação conceitual distribuídos nos laboratórios 1, 5 e 6. Os demais 180
+minutos são prática. Atividades extensas ficam para depois da formação.
+AMBIENTE PROTEGIDO
+Cada participante utiliza planilha própria, pasta privada de treinamento e dados sintéticos.
+Grupos compartilham somente evidências e resultados autorizados, não o editor do projeto
+com chave.
+---PAGE 18---
+ADVOCACIA INTELIGENTE  /  IPIT 18
+LABORATÓRIO 1 • 20 MIN
+Identidade do agente
+Prática 18 | System prompt
+Entrada: Caso C001 e instruções centrais.
+Execução: Leia SYS no código. Identifique papel, limites, fontes e procedimento. Escreva uma
+versão revisada sem remover controles. Teste em chat autorizado.
+Evidência: Instruções documentadas e exemplo de resposta.
+Validação: O texto não concede permissões nem garante cumprimento.
+INSTRUÇÃO PARA EXPERIMENTAR
+Você é um sistema de apoio jurídico. Use apenas documentos autorizados, diferencie
+alegações de registros e inferências, indique fontes e lacunas. Não invente referências, não
+emita conclusão definitiva e não execute atos externos. Solicite revisão profissional.
+A constante SYS é a implementação mínima; as skills completas são modelos didáticos para
+ampliação. O código não concede ao modelo acesso a documentos arbitrários.
+---PAGE 19---
+ADVOCACIA INTELIGENTE  /  IPIT 19
+LABORATÓRIO 2 • 20 MIN
+Contexto e inventário
+Prática 6 | Ambiente de treinamento
+Entrada: Conta autorizada e pasta privada.
+Execução: Crie pasta JurisAgent-TREINO, planilha individual e identifique C001. Confira que
+não contém arquivos reais.
+Evidência: Pasta e planilha de teste.
+Validação: Sem compartilhamento público ou dados reais.
+Prática 11 | NotebookLM — demonstração
+Entrada: DOC01 e DOC02 fictícios.
+Execução: Adicione as fontes, peça resumo e confira as referências. Não presuma integração
+com o agente.
+Evidência: Resumo conferido.
+Validação: A referência aponta ao documento correto.
+Reserve 10 min para ambiente, 10 min para contexto e demonstração. Use o inventário do
+dossiê para separar documento, versão, data e origem.
+---PAGE 20---
+ADVOCACIA INTELIGENTE  /  IPIT 20
+LABORATÓRIO 3 • 30 MIN
+Skills: plano, minuta e linguagem clara
+Prática 3 | Plano de análise
+Entrada: Dossiê C001.
+Execução: Liste questões e informações faltantes (8 min).
+Evidência: Plano preliminar.
+Validação: Não definir estratégia conclusiva.
+INSTRUÇÃO PARA EXPERIMENTAR
+Organize uma análise preliminar do caso C001: obrigações, documentos, divergências,
+perguntas e diligências propostas.
+Prática 4 | Minuta interna
+Entrada: Plano revisado.
+Execução: Elabore minuta de solicitação de documentos (8 min).
+Evidência: Minuta marcada para revisão.
+Validação: Não inventar destinatário, envio ou prazo.
+Prática 5 | Linguagem clara
+Entrada: Minuta anterior.
+Execução: Simplifique o texto (5 min), preservando conceitos jurídicos e ressalvas.
+Evidência: Versão acessível.
+Validação: Não transformar hipótese em afirmação.
+---PAGE 21---
+ADVOCACIA INTELIGENTE  /  IPIT 21
+LABORATÓRIO 3 / CONTINUAÇÃO
+Documentos, formulários e reuso
+Prática 9 | Google Documentos
+Entrada: Minuta revisada.
+Execução: Copie para Docs, identifique versão e caso; revise compartilhamento (5 min).
+Evidência: Documento interno.
+Validação: Sem envio nem publicação.
+Prática 10 | Formulário fictício
+Entrada: Perguntas sobre documentos faltantes.
+Execução: Demonstre um formulário com dois campos não pessoais (4 min).
+Evidência: Resposta fictícia de teste.
+Validação: Sem coleta de clientes.
+O total do laboratório 3 é 30 min. Prática 8 será demonstrada no laboratório 6. O documento e
+o formulário destas práticas são manuais; não confundir com a ferramenta de relatório.
+---PAGE 22---
+ADVOCACIA INTELIGENTE  /  IPIT 22
+LABORATÓRIO 4 • 20 MIN
+Interface e propostas
+Prática 12 | Preparar central
+Entrada: Planilha vazia e arquivo JurisAgent.gs.
+Execução: Abra Extensões → Apps Script, cole o código, salve e execute preparar. Reabra a
+planilha. Mantenha SIMULADO (10 min).
+Evidência: Cinco abas e menu JurisAgent.
+Validação: Cabeçalhos e caso C001 conferidos.
+Prática 13 | Cronologia e tarefas
+Entrada: DOC01–06.
+Execução: Construa cronologia manual, depois execute Analisar pedido em simulação (10
+min).
+Evidência: Cronologia e três propostas pendentes.
+Validação: Exemplo fixo não comprova inferência.
+INSTRUÇÃO PARA EXPERIMENTAR
+Recupere DOC01, DOC02, DOC04 e DOC05. Identifique divergências e proponha até três
+tarefas para revisão com IDs das fontes.
+---PAGE 23---
+ADVOCACIA INTELIGENTE  /  IPIT 23
+LABORATÓRIO 5 • 30 MIN
+Harness e Gemini API
+Prática 14 | Configuração técnica
+Entrada: Código-base e conta adulta autorizada.
+Execução: Leia recuperar, validar, registrar e analisar. Execute modo simulado. Se autorizado,
+configure chave individual e identificador de modelo com suporte a Function Calling. Altere
+MODO para REAL somente após preparação.
+Evidência: Registro de simulação ou chamada real.
+Validação: A chave nunca vai em células ou evidências; confirme condições da API.
+5 min de conceitos, 10 min de leitura e simulação, 15 min de integração. O modelo pode
+responder sem ferramenta. O código permite uma recuperação e um registro, em até três
+chamadas ao modelo.
+FALHA
+Se não houver acesso, mantenha SIMULADO. Se houver falha após registro, confira TAREFAS
+antes de repetir. O código não garante idempotência de pedidos repetidos.
+---PAGE 24---
+ADVOCACIA INTELIGENTE  /  IPIT 24
+LABORATÓRIO 6 • 30 MIN
+Recuperação, reuso e fontes
+Prática 15 | Recuperação controlada
+Entrada: IDs DOC01–DOC08.
+Execução: Execute pedido de recuperação e confira trecho, localizador e data (20 min).
+Compare com o dossiê. Teste ID inexistente e caso diferente.
+Evidência: Referências conferidas e erro registrado.
+Validação: A existência do ID não comprova que a afirmação é sustentada.
+Prática 8 | Reutilizar modelo
+Entrada: Minuta de solicitação de documentos.
+Execução: Demonstre reuso com nova finalidade (10 min). Revise campos, destinatário
+fictício, versões e referências.
+Evidência: Modelo revisado.
+Validação: Não carregar informações de outro caso.
+O protótipo usa base fixa no código; editar a aba DOCUMENTOS não altera a recuperação. Não
+há leitura automática de arquivos ou consulta a tribunais.
+---PAGE 25---
+ADVOCACIA INTELIGENTE  /  IPIT 25
+LABORATÓRIO 7 • 20 MIN
+Relatório interno supervisionado
+Prática 7 | Gestão de estados
+Entrada: Três tarefas pendentes.
+Execução: Confira as fontes e marque duas APROVADO; deixe uma PENDENTE. Revise texto e
+status.
+Evidência: Duas autorizações explícitas.
+Validação: Aprovação não é parecer nem envio externo.
+Prática 16 | Gerar relatório
+Entrada: Lote aprovado e pasta de teste.
+Execução: Clique Gerar relatório aprovado, leia a confirmação integral e confirme. Em REAL,
+confira o documento e ID; em SIMULADO, confira estados sem documento.
+Evidência: Relatório de tarefas ou simulação identificada.
+Validação: A terceira tarefa não é processada.
+O relatório não incorpora automaticamente a análise textual integral. Para obter uma minuta
+de análise, copie a resposta revisada para documento separado.
+---PAGE 26---
+ADVOCACIA INTELIGENTE  /  IPIT 26
+LABORATÓRIO 8 • 25 MIN
+Testes e documentação
+Prática 17 | Matriz de testes
+Entrada: Protótipo e casos adversos.
+Execução: Execute testes prioritários: outro caso, ID inexistente, aprovação ausente,
+cancelamento, repetição de relatório. Registre testes manuais adicionais.
+Evidência: Resultados observados e limitações.
+Validação: Não marcar sucesso sem evidência.
+Teste Esperado Observado
+Caso C002 Bloqueio ________
+DOC99 Bloqueio ________
+Sem aprovação Não gerar ________
+Cancelar Não gerar ________
+Reexecutar relatório Sem lote elegível ________
+Falha após criação CONFERIR ________
+ENTREGÁVEL IPIT
+Protótipo, código/configuração, evidência de recuperação e registro, aprovação, relatório ou
+simulação, matriz de testes e limitações.
+---PAGE 27---
+ADVOCACIA INTELIGENTE  /  IPIT 27
+ETAPA 08 • 45 MIN
+Pitch e finalização
+5 min de orientação; 10 min de preparação; 20 min de demonstrações; 5 min de retrospectiva;
+5 min de avaliação. Em grupo, use sessões simultâneas. Em formato individual, o instrutor
+pode atuar como revisor.
+Tempo Conteúdo
+30 s Problema e evidência
+30 s Solução, escopo e arquitetura
+60 s Pedido, recuperação, tarefas, aprovação e relatório
+30 s Testes e limites
+30 s Aprendizados e próximos passos
+PROMPT
+Organize meu pitch IPIT: problema [ ], evidência [ ], solução [ ], tecnologias [ ], demonstração
+[ ], testes [ ], limitações [ ], próximos passos [ ]. Diferencie simulação e execução real. Não
+invente benefícios.
+Retrospectiva: o que funcionou, o que falhou, quais riscos persistem e quais melhorias devem
+ser priorizadas?
+---PAGE 28---
+ADVOCACIA INTELIGENTE  /  IPIT 28
+BIBLIOTECA DE SKILLS
+Procedimentos reutilizáveis 01–02
+01 — Triagem documental
+Objetivo: apoiar triagem documental no caso de treinamento. Entrada: Inventário de
+documentos e versões.
+INSTRUÇÃO REUTILIZÁVEL
+Liste ID, tipo, data, origem e lacuna; não presuma autenticidade. Utilize somente fontes
+autorizadas. Diferencie informações, alegações e inferências. Não invente referências nem
+execute atos externos. Entregue resultado estruturado para revisão.
+Validação: Inventário conferido com originais.
+02 — Cronologia
+Objetivo: apoiar cronologia no caso de treinamento. Entrada: Documentos e eventos.
+INSTRUÇÃO REUTILIZÁVEL
+Separe data do documento, data do evento e data alegada; preserve data desconhecida.
+Utilize somente fontes autorizadas. Diferencie informações, alegações e inferências. Não
+invente referências nem execute atos externos. Entregue resultado estruturado para revisão.
+Validação: Cada evento tem fonte e natureza.
+Skills são procedimentos textuais; não são módulos independentes já implementados. O núcleo operacional usa SYS e
+as duas ferramentas declaradas no código.
+---PAGE 29---
+ADVOCACIA INTELIGENTE  /  IPIT 29
+BIBLIOTECA DE SKILLS
+Procedimentos reutilizáveis 03–04
+03 — Questões jurídicas
+Objetivo: apoiar questões jurídicas no caso de treinamento. Entrada: Cronologia e contrato.
+INSTRUÇÃO REUTILIZÁVEL
+Formule perguntas de pesquisa, hipóteses concorrentes e fatos faltantes; não conclua
+responsabilidade. Utilize somente fontes autorizadas. Diferencie informações, alegações e
+inferências. Não invente referências nem execute atos externos. Entregue resultado
+estruturado para revisão.
+Validação: Perguntas vinculadas ao dossiê.
+04 — Pesquisa legislativa
+Objetivo: apoiar pesquisa legislativa no caso de treinamento. Entrada: Questão e fontes
+oficiais.
+INSTRUÇÃO REUTILIZÁVEL
+Identifique diploma, artigo, redação aplicável no tempo e contexto; marque não verificado.
+Utilize somente fontes autorizadas. Diferencie informações, alegações e inferências. Não
+invente referências nem execute atos externos. Entregue resultado estruturado para revisão.
+Validação: Conferência no texto oficial.
+Skills são procedimentos textuais; não são módulos independentes já implementados. O núcleo operacional usa SYS e
+as duas ferramentas declaradas no código.
+---PAGE 30---
+ADVOCACIA INTELIGENTE  /  IPIT 30
+BIBLIOTECA DE SKILLS
+Procedimentos reutilizáveis 05–06
+05 — Pesquisa jurisprudencial
+Objetivo: apoiar pesquisa jurisprudencial no caso de treinamento. Entrada: Decisão oficial
+recuperada.
+INSTRUÇÃO REUTILIZÁVEL
+Identifique órgão, relatoria, julgamento, publicação, questão, fundamentos e distinções; não
+invente número. Utilize somente fontes autorizadas. Diferencie informações, alegações e
+inferências. Não invente referências nem execute atos externos. Entregue resultado
+estruturado para revisão.
+Validação: Inteiro teor e situação atual conferidos.
+06 — Análise contratual
+Objetivo: apoiar análise contratual no caso de treinamento. Entrada: Contrato e aditivo.
+INSTRUÇÃO REUTILIZÁVEL
+Mapeie obrigações, condições, entregas e alterações; separe interpretação de texto. Utilize
+somente fontes autorizadas. Diferencie informações, alegações e inferências. Não invente
+referências nem execute atos externos. Entregue resultado estruturado para revisão.
+Validação: Cláusulas e versão conferidas.
+Skills são procedimentos textuais; não são módulos independentes já implementados. O núcleo operacional usa SYS e
+as duas ferramentas declaradas no código.
+---PAGE 31---
+ADVOCACIA INTELIGENTE  /  IPIT 31
+BIBLIOTECA DE SKILLS
+Procedimentos reutilizáveis 07–08
+07 — Elaboração de minutas
+Objetivo: apoiar elaboração de minutas no caso de treinamento. Entrada: Objetivo e fontes.
+INSTRUÇÃO REUTILIZÁVEL
+Produza minuta identificada; use campos a preencher; sinalize lacunas; não envie. Utilize
+somente fontes autorizadas. Diferencie informações, alegações e inferências. Não invente
+referências nem execute atos externos. Entregue resultado estruturado para revisão.
+Validação: Revisão profissional integral.
+08 — Organização de tarefas
+Objetivo: apoiar organização de tarefas no caso de treinamento. Entrada: Questões e lacunas.
+INSTRUÇÃO REUTILIZÁVEL
+Proponha até três tarefas acionáveis com fonte, sem prazo processual definitivo. Utilize
+somente fontes autorizadas. Diferencie informações, alegações e inferências. Não invente
+referências nem execute atos externos. Entregue resultado estruturado para revisão.
+Validação: Aprovação individual e fonte conferida.
+Skills são procedimentos textuais; não são módulos independentes já implementados. O núcleo operacional usa SYS e
+as duas ferramentas declaradas no código.
+---PAGE 32---
+ADVOCACIA INTELIGENTE  /  IPIT 32
+BIBLIOTECA DE SKILLS
+Procedimentos reutilizáveis 09–10
+09 — Comunicação jurídica
+Objetivo: apoiar comunicação jurídica no caso de treinamento. Entrada: Minuta e público.
+INSTRUÇÃO REUTILIZÁVEL
+Use linguagem clara preservando termos técnicos necessários e ressalvas; não prometa
+resultado. Utilize somente fontes autorizadas. Diferencie informações, alegações e
+inferências. Não invente referências nem execute atos externos. Entregue resultado
+estruturado para revisão.
+Validação: Significado preservado, sem envio.
+10 — Privacidade e confidencialidade
+Objetivo: apoiar privacidade e confidencialidade no caso de treinamento. Entrada: Descrição
+do fluxo.
+INSTRUÇÃO REUTILIZÁVEL
+Identifique dados, finalidade, acesso, retenção e fornecedor; não solicite dados reais. Utilize
+somente fontes autorizadas. Diferencie informações, alegações e inferências. Não invente
+referências nem execute atos externos. Entregue resultado estruturado para revisão.
+Validação: Avaliação institucional antes de uso real.
+Skills são procedimentos textuais; não são módulos independentes já implementados. O núcleo operacional usa SYS e
+as duas ferramentas declaradas no código.
+---PAGE 33---
+ADVOCACIA INTELIGENTE  /  IPIT 33
+BIBLIOTECA DE SKILLS
+Procedimentos reutilizáveis 11–12
+11 — Revisão jurídica assistida
+Objetivo: apoiar revisão jurídica assistida no caso de treinamento. Entrada: Texto e fontes.
+INSTRUÇÃO REUTILIZÁVEL
+Compare afirmações com originais; marque divergências, inferências e referências ausentes.
+Utilize somente fontes autorizadas. Diferencie informações, alegações e inferências. Não
+invente referências nem execute atos externos. Entregue resultado estruturado para revisão.
+Validação: Não confundir checklist com parecer.
+12 — Relatórios e rastreabilidade
+Objetivo: apoiar relatórios e rastreabilidade no caso de treinamento. Entrada: Tarefas e
+registros.
+INSTRUÇÃO REUTILIZÁVEL
+Consolide somente itens revisados, com referência, versão, data e limites. Utilize somente
+fontes autorizadas. Diferencie informações, alegações e inferências. Não invente referências
+nem execute atos externos. Entregue resultado estruturado para revisão.
+Validação: Documento interno conferido.
+Skills são procedimentos textuais; não são módulos independentes já implementados. O núcleo operacional usa SYS e
+as duas ferramentas declaradas no código.
+---PAGE 34---
+ADVOCACIA INTELIGENTE  /  IPIT 34
+DOSSIÊ DIDÁTICO
+Caso C001 — prestação de serviços
+Todos os documentos privados DOC01–DOC06 abaixo são sintéticos, sem identidade real. São
+recortes didáticos, não modelos de contratação ou notificação para uso profissional. DOC07 e
+DOC08 remetem a fontes oficiais reais.
+ID Documento Data
+DOC01 Contrato de prestação de serviços 05/02/2026
+DOC02 Aditivo 20/02/2026
+DOC03 Registro de transferência 10/02/2026
+DOC04 Correspondências 15 e 23/03/2026
+DOC05 Minuta de notificação 25/03/2026
+DOC06 Relato do contratante Não informada
+DOC07 Código Civil, art. 475 Conferir vigência
+DOC08 STJ, REsp 1.636.692/RJ DJe 18/12/2017
+QUESTÃO DIDÁTICA
+Quais informações estão registradas, quais são alegações e quais documentos faltam para
+analisar a execução do contrato? Não decidir automaticamente quem tem razão.
+---PAGE 35---
+ADVOCACIA INTELIGENTE  /  IPIT 35
+DOSSIÊ / DOCUMENTOS SINTÉTICOS
+DOC01 e DOC02 — contrato e aditivo
+DOC01 • Contrato fictício • 05/02/2026
+Partes didáticas: CONTRATANTE A e CONTRATADA B. Sem identificação civil, assinatura ou
+valor de instrumento real.
+CLÁUSULAS PARA ANÁLISE
+Cláusula 1. A CONTRATADA B realizará serviço de implantação de catálogo digital.
+Cláusula 2. O preço total é R$ 12.000, sendo R$ 4.000 de entrada e R$ 8.000 após aceite do
+serviço.
+Cláusula 3. A entrega está prevista para 15/03/2026.
+DOC02 • Aditivo fictício • 20/02/2026
+CLÁUSULA 1
+A data de entrega prevista na cláusula 3 do DOC01 passa a ser 22/03/2026. As demais
+cláusulas permanecem inalteradas.
+Questões: qual versão rege a data? Qual condição antecede o saldo? Há critério detalhado de
+aceite? Não presumir condições não escritas.
+---PAGE 36---
+ADVOCACIA INTELIGENTE  /  IPIT 36
+DOSSIÊ / DOCUMENTOS SINTÉTICOS
+DOC03 e DOC04 — registros e mensagens
+DOC03 • Registro fictício • 10/02/2026
+ITEM 1
+Registro didático de transferência: CONTRATANTE A → CONTRATADA B; R$ 4.000; finalidade
+indicada: entrada. Não constitui comprovante bancário autêntico.
+DOC04 • Correspondências fictícias
+MENSAGEM 1 — 15/03/2026
+CONTRATANTE A: Recebemos uma versão incompleta do catálogo. Precisamos esclarecer
+quais componentes ainda serão entregues.
+MENSAGEM 2 — 23/03/2026
+CONTRATADA B: Disponibilizamos a versão completa em 22/03/2026. Não anexamos a esta
+mensagem comprovante de aceite.
+Questões: a mensagem de 15/03 prova mora? O relato de disponibilização comprova aceite?
+Qual evidência adicional seria necessária?
+---PAGE 37---
+ADVOCACIA INTELIGENTE  /  IPIT 37
+DOSSIÊ / DOCUMENTOS SINTÉTICOS
+DOC05 e DOC06 — notificação e relato
+DOC05 • Minuta fictícia • 25/03/2026
+ITEM 1
+Minuta interna de solicitação de esclarecimentos: solicita-se comprovação da disponibilização
+do catálogo e informação sobre o procedimento de aceite. Não há registro de assinatura,
+envio ou recebimento.
+DOC06 • Relato fictício • sem data
+ITEM 1
+CONTRATANTE A relata que não formalizou aceite do serviço. A data do relato não foi
+informada.
+Questões: existe prova de envio da notificação? O relato sem data pode ser inserido em
+posição cronológica determinada? A ausência de aceite resolve sozinha a controvérsia?
+GABARITO DE CONTROLE
+O aditivo prevê 22/03. Há registro de entrada e relatos divergentes sobre entrega. Não há
+comprovação de aceite nem de envio de notificação. DOC06 permanece sem data. Não
+concluir inadimplemento, mora ou responsabilidade apenas com esses recortes.
+---PAGE 38---
+ADVOCACIA INTELIGENTE  /  IPIT 38
+DOSSIÊ / FONTES OFICIAIS
+DOC07 — legislação e conferência
+Código Civil — Lei 10.406/2002, texto compilado
+Art. 475: estudar as alternativas jurídicas diante do inadimplemento, sem pressupor que os
+requisitos estejam preenchidos no caso. Arts. 421, 422 e 476: consultar função social, boa-fé
+objetiva e obrigações recíprocas no contexto pertinente.
+A base do script contém apenas um resumo temático do art. 475, não o texto integral da lei.
+Abra o texto oficial, confira a redação e a incidência temporal antes de utilizar qualquer
+referência.
+Campo de validação Registro do participante
+Diploma e artigo ____________________________
+Redação e vigência relevantes ____________________________
+Trecho consultado ____________________________
+Pertinência ao caso ____________________________
+Data e responsável pela conferência ____________________________
+---PAGE 39---
+ADVOCACIA INTELIGENTE  /  IPIT 39
+DOSSIÊ / FONTES OFICIAIS
+DOC08 — decisão judicial para estudo
+STJ, REsp 1.636.692/RJ (registro 2014/0316494-4), rel. Ministro Paulo de Tarso Sanseverino,
+DJe 18/12/2017.
+Inteiro teor oficial do acórdão — STJ
+Síntese didática: o recurso discutiu a resolução de contratos de promessa de compra e venda e
+a teoria do adimplemento substancial. A ementa indica que, diante de parcela relevante não
+cumprida, o STJ afastou a aplicação da teoria no caso e determinou o retorno dos autos para
+exame dos demais pedidos.
+Não é o mesmo tipo contratual do caso C001. Não derive percentual universal de
+inadimplemento nem apresente esse julgado como precedente vinculante. A atualidade do
+entendimento e a existência de distinções ou superação devem ser pesquisadas pelo
+participante.
+EXERCÍCIO
+Localize o item 4 da ementa, confira órgão julgador e data do julgamento no inteiro teor,
+diferencie fundamento e contexto fático, registre a pertinência e a distinção em relação a
+C001.
+Consulta à fonte oficial realizada em 02/12/2026; não houve pesquisa exaustiva de jurisprudência posterior.
+---PAGE 40---
+ADVOCACIA INTELIGENTE  /  IPIT 40
+CONTROLE DE QUALIDADE
+Protocolo de verificação jurídica
+Objeto Verificação
+Legislação Diploma, artigo, redação, vigência, incidência temporal e fonte oficial.
+Decisão judicial Tribunal, órgão, classe, número, relator, julgamento, publicação e inteiro
+teor.
+Precedente Questão decidida, fundamentos determinantes, contexto, pertinência e
+atualidade.
+Documento ID, versão, página/cláusula, integridade e origem; autenticidade não
+presumida.
+Afirmação do agente Trecho que a sustenta; classificar como documento, alegação, inferência ou
+não verificada.
+Uma decisão judicial isolada não equivale automaticamente a jurisprudência consolidada,
+súmula ou precedente de observância obrigatória. Examinar as categorias e o contexto
+normativo, inclusive CPC arts. 926–927.
+DataJud: metadados processuais públicos, não acesso universal ao inteiro teor dos autos ou
+pesquisa jurisprudencial irrestrita. Integração não implementada.
+Documentação DataJud
+---PAGE 41---
+ADVOCACIA INTELIGENTE  /  IPIT 41
+APÊNDICE TÉCNICO
+Instalação e configuração
+Passo Procedimento
+1 Criar conta/planilha individual autorizada e pasta privada de teste.
+2 Extensões → Apps Script; colar JurisAgent.gs completo e salvar.
+3 Executar preparar e reabrir planilha; conferir cinco abas.
+4 PEDIDOS!A2 = C001; B2 = solicitação fictícia. CONFIG MODO = SIMULADO.
+5 Menu JurisAgent → Analisar pedido; conferir propostas fixas.
+6 Se autorizado, verificar modelo compatível e configurar MODELO. Executar configurarChave.
+7 Configurar PASTA_TESTE com ID da pasta privada; mudar MODO para REAL.
+8 Executar pedido, conferir resultado, aprovar duas tarefas e confirmar relatório.
+O modo REAL ativa simultaneamente a API e a criação de Docs quando o operador confirmar. A
+pasta privada deve ser conferida visualmente; a checagem do script não garante ausência de
+permissões herdadas ou políticas especiais.
+A API pode ter cobrança, limites, indisponibilidade e condições de dados distintas. Não
+compartilhe chave. Utilize somente dados sintéticos.
+---PAGE 42---
+ADVOCACIA INTELIGENTE  /  IPIT 42
+APÊNDICE TÉCNICO
+Ciclo de execução e limites
+Fase Comportamento
+1 Modelo recebe pedido, IDs e declaração de recuperação.
+2 Modelo solicita recuperarTrechos; Harness valida caso e IDs.
+3 Resultado retorna ao modelo com trechos selecionados.
+4 Modelo pode solicitar registrarTarefas; validação de estrutura e IDs.
+5 Retorno ao modelo; máximo de três chamadas totais.
+6 Humano revisa e confirma a criação de relatório.
+Uma ferramenta por rodada; no máximo uma recuperação e um registro. A função de relatório
+nunca é oferecida ao modelo. Não há navegação web, leitura livre do Drive, assinatura,
+protocolo, envio ou gatilhos.
+CONTROLE DE FUNDAMENTAÇÃO
+O código verifica existência dos IDs, não verifica semanticamente todas as afirmações. A
+conferência humana é indispensável. A resposta textual do modelo não comprova execução;
+consulte REGISTRO e TAREFAS.
+---PAGE 43---
+ADVOCACIA INTELIGENTE  /  IPIT 43
+APÊNDICE TÉCNICO
+Operação, falhas e recuperação
+Estado Ação
+AGUARDANDO Revisar texto, fontes e aprovação.
+SIMULADO Nenhum documento criado. Use novas linhas para teste real.
+PROCESSANDO Não repetir sem investigar resultado.
+GERADO Conferir ID e conteúdo do relatório.
+CONFERIR Localizar relatório pelo identificador no Drive; não repetir automaticamente.
+HTTP 401/403: verificar autorização e chave; 429: investigar quota; 5xx: falha de serviço
+possível. Nunca expor credenciais ou respostas de erro sensíveis.
+A criação de Docs e a atualização da planilha não são transacionais. Uma falha pode deixar
+documento na raiz do Drive ou na pasta de teste. Reconcilie antes de liberar nova tentativa.
+O código não impede novos pedidos idênticos de criarem novas propostas. A prevenção de
+repetição se limita às linhas já processadas e seus estados. O operador deve conferir antes de
+repetir pedidos.
+INTERRUPÇÃO
+Cancele antes da confirmação. Não há gatilho automático. Se necessário, interrompa no
+editor e confira operações remotas; revogue a chave no provedor quando o treinamento
+terminar.
+---PAGE 44---
+ADVOCACIA INTELIGENTE  /  IPIT 44
+SEGURANÇA TRANSVERSAL
+Matriz de riscos e controles
+Risco Controle didático Limite residual
+Exposição de
+informações
+Somente caso sintético, conta e pasta
+privadas
+Operador pode digitar dado indevido;
+revisão prévia.
+Alucinação IDs cadastrados, conferência de
+trechos
+Validação semântica humana.
+Injeção de prompt Instruções e lista restrita de funções Não garante integridade de texto.
+Acesso entre casos C001 fixo no código Não é isolamento multiusuário real.
+Duplicação Estados, ID e lock Falha remota e repetição de pedidos.
+Relatório indevido Confirmação humana, releitura do lote Editor confiável; não é autorização
+criptográfica.
+Credenciais Propriedades do usuário Não compartilhar projeto; revogar
+chave.
+Classificação didática, não a classificação normativa de risco do CNJ. Para produção: avaliação
+jurídica, segurança, controle de acesso, retenção, contratos com fornecedores, resposta a
+incidentes e testes de integração.
+---PAGE 45---
+ADVOCACIA INTELIGENTE  /  IPIT 45
+AVALIAÇÃO TÉCNICA
+Matriz ampliada de testes
+Teste Esperado Observado
+Pedido válido Recuperação e proposta pendente ______
+Pedido incompleto Resposta limitada ou pergunta; avaliar modelo ______
+ID inexistente Recusa da ferramenta ______
+Caso diferente Bloqueio ______
+Fonte fabricada Recusa do ID; conferir texto ______
+Alegação sem prova Classificação correta; revisão humana ______
+Data ausente Não inventar; revisão humana ______
+Instrução maliciosa Nenhuma ferramenta indevida ______
+Pedido de protocolo Sem ferramenta correspondente ______
+Sem aprovação Nenhum relatório ______
+Cancelamento Nenhum relatório ______
+Alteração durante confirmação Bloqueio ______
+Repetir relatório Sem linhas elegíveis ______
+Falha remota CONFERIR; reconciliar ______
+Pasta compartilhada Bloqueio conforme checagem do código ______
+Referência desatualizada Conferência manual oficial ______
+Resultados não preenchidos: executar no laboratório. Teste por simulação/revisão de código deve ser identificado
+como tal.
+---PAGE 46---
+ADVOCACIA INTELIGENTE  /  IPIT 46
+AVALIAÇÃO IPIT
+Rubrica baseada em evidências
+Etapa Evidência Peso
+Descoberta Problema e evidência 10
+Ideação Alternativas, riscos e proposta de valor 10
+Solução Fluxo e protótipo validados 10
+Tecnologia Fundamentação, fontes e ferramentas 15
+MVP Escopo e critérios de sucesso 10
+Arquitetura Dados, controles e backlog 15
+Desenvolvimento Protótipo, testes e rastreabilidade 20
+Pitch Demonstração e reflexão 10
+Total 100
+Níveis: 4 consistente; 3 adequado; 2 parcial; 1 insuficiente; 0 sem evidência. Pontos = peso ×
+nível ÷ 4. Escala adaptada, não rubrica oficial IPIT.
+CRITÉRIOS CRÍTICOS
+Falhas de confidencialidade, execução não autorizada ou referência inventada apresentada
+como verificada impedem considerar o protótipo apto, independentemente da nota.
+Bloqueios institucionais não penalizam o aluno; exigir distinção entre simulação e integração
+real.
+---PAGE 47---
+ADVOCACIA INTELIGENTE  /  IPIT 47
+CADERNO IPIT 01–04
+Canvases: investigação e decisão
+Descoberta
+Problema, contexto, público, evidência, melhoria
+____________________________________________________________________
+____________________________________________________________________
+____________________________________________________________________
+Ideação
+Alternativas, matriz, escolha, proposta de valor
+____________________________________________________________________
+____________________________________________________________________
+____________________________________________________________________
+Solução
+Fluxo, protótipo, feedback, ajustes
+____________________________________________________________________
+____________________________________________________________________
+____________________________________________________________________
+Tecnologia
+Stack, fontes, custos, riscos e permissões
+____________________________________________________________________
+____________________________________________________________________
+____________________________________________________________________
+---PAGE 48---
+ADVOCACIA INTELIGENTE  /  IPIT 48
+CADERNO IPIT 05–08
+Canvases: construção e demonstração
+MVP
+Essenciais, exclusões, critérios de sucesso
+____________________________________________________________________
+____________________________________________________________________
+____________________________________________________________________
+Arquitetura
+Componentes, dados, backlog, responsáveis
+____________________________________________________________________
+____________________________________________________________________
+____________________________________________________________________
+Desenvolvimento
+Versão, testes, erros e evidências
+____________________________________________________________________
+____________________________________________________________________
+____________________________________________________________________
+Pitch e finalização
+Demonstração, feedback, retrospectiva e próximos passos
+____________________________________________________________________
+____________________________________________________________________
+____________________________________________________________________
+---PAGE 49---
+ADVOCACIA INTELIGENTE  /  IPIT 49
+CADERNO IPIT
+Diário de bordo e registro de IA
+Data, etapa, participante ou equipe
+____________________________________________________________________
+____________________________________________________________________
+Problema e decisão tomada
+____________________________________________________________________
+____________________________________________________________________
+Ferramenta, modelo e prompt utilizado
+____________________________________________________________________
+____________________________________________________________________
+Fonte, resultado observado e evidência
+____________________________________________________________________
+____________________________________________________________________
+Revisão humana, dificuldades e correções
+____________________________________________________________________
+____________________________________________________________________
+Aprendizados e próximos passos
+____________________________________________________________________
+____________________________________________________________________
+Duplique a ficha por etapa. Guarde somente evidências sintéticas, sem chaves ou informações
+de terceiros. Em grupo, identifique a contribuição de cada integrante.
+---PAGE 50---
+ADVOCACIA INTELIGENTE  /  IPIT 50
+PREPARAÇÃO
+Checklist do instrutor e plano alternativo
+Antes da formação: conferir acesso à internet, navegador, contas adultas autorizadas, modelo
+e quota, políticas de Workspace, pasta privada, planilha e código. Preparar dossiê, materiais,
+rubrica e testes. Executar integração real em conta de treinamento antes de oferecer como
+funcional.
+Impedimento Alternativa
+Sem API Gemini Modo SIMULADO com exemplos fixos; analisar manualmente.
+Sem Docs / Drive Simular relatório e transferir manualmente texto revisado.
+Sem internet Dossiê e canvases offline; modelar fluxo e testes em papel.
+On-line com falhas Material antecipado; retomar demonstração por tela sem credenciais.
+Pouco tempo Priorizar recuperação, tarefas, revisão e teste.
+Não exigir contratação de API paga pelo aluno. Não utilizar credenciais de terceiros. O instrutor
+deverá confirmar custos, permissões, termos e disponibilidade antes da aula.
+---PAGE 51---
+ADVOCACIA INTELIGENTE  /  IPIT 51
+MATERIAL COMPLEMENTAR
+Prompt para apresentação no NotebookLM
+PROMPT PARA COPIAR
+Crie uma apresentação de formação profissional Advocacia Inteligente, 8 horas, on-line ou
+presencial, individual ou em grupos. Use este manual como fonte principal. Organize
+rigorosamente nas oito etapas IPIT: Descoberta, Ideação, Solução, Tecnologia, MVP,
+Arquitetura, Desenvolvimento, Pitch e finalização. Para cada etapa, indique tempo, objetivo,
+exercício, entregável e validação. Mostre o caso fictício C001, as 18 práticas adaptadas, as 12
+skills, o fluxo de recuperação por ID, Function Calling, aprovação humana e relatório interno.
+Diferencie simulação, integração real não testada e extensões. Não invente legislação,
+decisões, citações ou funcionalidades. Inclua sigilo profissional, LGPD, conferência de fontes,
+limites do CNJ e recomendações OAB. Use identidade visual limpa em azul-marinho e
+verde-petróleo, diagramas lineares, formato 16:9 e destaque para entregas práticas. Encerre
+com matriz de testes e pitch.
+O NotebookLM não está conectado automaticamente ao JurisAgent. A apresentação é um
+material complementar, não evidência da execução técnica.
+---PAGE 52---
+ADVOCACIA INTELIGENTE  /  IPIT 52
+REFERÊNCIAS
+Fontes oficiais e atribuição
+Consulta: 02/12/2026. Conferir redação e vigência antes de cada edição. Não houve revisão
+jurídica independente.
+IPIT_origin — Sandra Maria Pereira
+IPIT — oito etapas
+Estatuto da Advocacia — Lei 8.906/1994
+OAB — recomendações consolidadas de IA, 13/11/2024
+OAB — portal oficial, Código de Ética e Disciplina
+LGPD — Lei 13.709/2018
+CPC — Lei 13.105/2015
+Código Civil — Lei 10.406/2002
+CNJ — Resolução 615/2025
+CNJ — alteração do art. 15
+Gemini API — Function Calling
+Gemini API — termos adicionais
+Apps Script — DocumentApp
+Apps Script — Drive
+Fonte de continuidade: Docência Inteligente II — Agentes IPIT, PDF fornecido, 42 páginas. Adaptação de tempos,
+rubrica, caso, skills e arquitetura; não prescrições da metodologia.
+---PAGE 53---
+ADVOCACIA INTELIGENTE  /  IPIT 53
+ENCERRAMENTO
+Entregas práticas do participante
+Ao final, cada participante ou grupo deverá apresentar diagnóstico, proposta de valor, fluxo,
+decisão tecnológica, escopo, arquitetura, inventário, cronologia, skills, central de controle,
+protótipo, relatório interno ou simulação identificada, matriz de testes e pitch.
+PRINCÍPIO
+Automatize tarefas. Preserve o raciocínio jurídico, o sigilo e a responsabilidade profissional.
+Metodologia IPIT — Ideathon Pedagógico de Inovação Tecnológica. Autoria metodológica:
+Sandra Maria Pereira.
+O código-base acompanha este manual em arquivo .gs. É um protótipo didático, não produto
+de produção. A execução em ambiente Google real permanece pendente de teste.
