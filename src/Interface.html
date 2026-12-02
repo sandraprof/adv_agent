@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JurisAgent</title>
+  <style>
+    :root{--navy:#17324d;--paper:#fff;--bg:#f3f6f9;--line:#d8e1e8;--green:#247553}*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:#1d2733}.topo{background:var(--navy);color:#fff;padding:20px 24px}.topo h1{margin:0 0 4px}main{max-width:980px;margin:22px auto;padding:0 16px 40px}.grade{display:grid;grid-template-columns:1.4fr .6fr;gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}h2{font-size:18px;margin:0 0 14px}label{display:block;font-weight:700;margin:12px 0 7px}input,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px;font:inherit}textarea{min-height:110px}.botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer}.primario{background:var(--navy);color:#fff}.sucesso{background:var(--green);color:#fff}.estado{display:inline-block;background:#eaf1f7;color:var(--navy);border-radius:999px;padding:6px 10px;font-weight:800;font-size:13px}.resposta{white-space:pre-wrap;line-height:1.55}.tarefa{border-top:1px solid var(--line);padding:12px 0}.tarefa:first-child{border-top:0}.tarefa label{display:flex;gap:9px;align-items:flex-start;font-weight:500;margin:0}.tarefa input{width:18px}.fontes{font-size:13px;color:#5a6875;margin-left:27px}.historico{max-height:220px;overflow:auto}.item{border-bottom:1px solid var(--line);padding:8px 0;font-size:13px}.item strong{display:block}.aviso{background:#fff7df;color:#755900;padding:10px;border-radius:8px;font-size:13px;margin-top:12px}@media(max-width:760px){.grade{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header class="topo"><h1>JurisAgent</h1><p>Análise didática • caso C001 • aprovação humana obrigatória</p></header>
+<main><div class="grade"><section>
+  <div class="card"><h2>Novo pedido</h2>
+    <label for="caso">Caso</label><input id="caso" value="C001" readonly>
+    <label for="pedido">Descreva o que precisa ser organizado</label><textarea id="pedido" placeholder="Exemplo: Organizar a análise preliminar do C001..."></textarea>
+    <div class="botoes"><button class="primario" onclick="analisar()">Analisar pedido</button></div>
+    <div class="aviso">Não substitui parecer jurídico. A aprovação humana é necessária.</div>
+  </div>
+  <div class="card"><h2>Resultado</h2><span id="estado" class="estado">AGUARDANDO</span><p id="resposta" class="resposta">Faça uma análise para visualizar o resultado.</p></div>
+  <div class="card"><h2>Tarefas propostas</h2><div id="tarefas"></div>
+    <div class="botoes"><button class="sucesso" onclick="aprovar()">Salvar aprovações</button><button class="primario" onclick="gerar()">Gerar relatório aprovado</button></div>
+  </div>
+</section><aside>
+  <div class="card"><h2>Situação</h2><p><strong>Modo:</strong> <span id="modo">SIMULADO</span></p><p><strong>Caso:</strong> C001</p></div>
+  <div class="card"><h2>Últimas operações</h2><div id="historico" class="historico"></div></div>
+</aside></div></main>
+<script>
+function executar(nome,args,ok){var runner=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){alert(e.message||e)});runner[nome].apply(runner,args||[])}
+function escapar(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt','"':'&quot;',"'":'&#39;'}[c]})}
+function aplicar(d){document.getElementById('caso').value=d.caso||'C001';document.getElementById('pedido').value=d.pedido||'';document.getElementById('resposta').textContent=d.resposta||'Nenhuma resposta disponível.';document.getElementById('estado').textContent=d.estado||'AGUARDANDO';document.getElementById('modo').textContent=d.modo||'SIMULADO';var box=document.getElementById('tarefas');box.innerHTML='';(d.tarefas||[]).forEach(function(t){var div=document.createElement('div');div.className='tarefa';div.innerHTML='<label><input type="checkbox" value="'+escapar(t.id)+'" '+(t.aprovacao==='APROVADO?'checked':'')+'><span><strong>'+escapar(t.id)+' </strong>'+escapar(t.texto)+'<br><small>'+escapar(t.status)+'</small></span></label><div class="fontes">Fontes: '+escapar(t.fontes)+'</div>';box.appendChild(div)});if(!d.tarefas||d.tarefas.length===0)box.innerHTML='<p>Nenhuma tarefa ainda.</p>';var hist=document.getElementById('historico');hist.innerHTML='';(d.historico||[]).forEach(function(x){var div=document.createElement('div');div.className='item';div.innerHTML='<strong>'+escapar(x.operacao)+' — '+escapar(x.resultado)+'</strong>'+escapar(x.detalhe);hist.appendChild(div)})}
+function analisar(){executar('enviarPedidoInterface',['C001',document.getElementById('pedido').value],aplicar)}
+function aprovar(){var ids=Array.from(document.querySelectorAll('#tarefas input:checked')).map(function(i){return i.value});executar('atualizarAprovacoesInterface',[ids],aplicar)}
+function gerar(){executar('gerarRelatorioInterface',[],aplicar)}
+window.addEventListener('load',function(){executar('obterEstadoInterface',[],aplicar)});
+</script>
+</body>
+</html>

@@ -49,6 +49,20 @@ dados/
 ```
 
 - `appsscript.json`: configuração do projeto Apps Script.
+- `src/webapp.gs`: backend da interface web.
+- `src/Interface.html`: frontend responsivo.
+- `docs/FRONTEND.md`: implantação do aplicativo web.
+
+## Interface web simplificada
+
+O frontend permite informar o pedido, visualizar o resultado, aprovar tarefas e solicitar o relatório sem trabalhar diretamente nas abas da planilha.
+
+1. Adicione `src/Interface.html` ao Apps Script como arquivo HTML chamado `Interface`.
+2. Copie `src/webapp.gs` para o projeto Apps Script.
+3. Implante o projeto como **Aplicativo da Web**.
+4. Acesse a URL publicada com uma conta autorizada.
+
+Detalhes em `docs/FRONTEND.md`.
 
 ## Instalação rápida
 

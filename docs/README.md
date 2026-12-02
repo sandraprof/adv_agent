@@ -2,6 +2,7 @@
 
 - [Arquitetura geral](ARQUITETURA.md)
 - [Guia de instalação](GUIA_INSTALACAO.md)
+- [Frontend web](FRONTEND.md)
 
 ## Componentes agênticos
 
