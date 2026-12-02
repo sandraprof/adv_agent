@@ -10,10 +10,23 @@
 ## 2. Apps Script
 
 1. Abra **Extensões → Apps Script**.
-2. Cole `src/JurisAgent.gs` no editor.
-3. Salve o projeto como `JurisAgent`.
-4. Atualize a planilha.
-5. Execute **JurisAgent → Preparar central**.
+2. No projeto, mantenha `JurisAgent.gs` como arquivo principal.
+3. Adicione os arquivos da pasta `src` com os mesmos nomes:
+   - `config.gs`
+   - `data.gs`
+4. Crie uma pasta `modules` no editor ou adicione cada arquivo separado:
+   - `percepcao.gs`
+   - `planejamento.gs`
+   - `memoria.gs`
+   - `raciocinio.gs`
+   - `acao.gs`
+   - `comunicacao.gs`
+   - `adaptacao.gs`
+5. Salve o projeto como `JurisAgent`.
+6. Atualize a planilha.
+7. Execute **JurisAgent → Preparar central**.
+
+No Apps Script, os arquivos são organizados pelo projeto; não mantenha cópias duplicadas das mesmas funções.
 
 ## 3. Simulação
 

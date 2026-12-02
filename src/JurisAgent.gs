@@ -1,29 +1,6 @@
-const JURISAGENT_CONFIG = {
-  CASE_ID: 'C001',
-  MAX_MODEL_CALLS: 3,
-  MAX_RECUPERACOES: 1,
-  MAX_TASKS: 3,
-  SHEETS: ['CONFIG', 'PEDIDOS', 'DOCUMENTOS', 'TAREFAS', 'REGISTRO'],
-  COMPONENTES: ['PERCEPCAO', 'PLANEJAMENTO', 'MEMORIA', 'RACIOCINIO', 'ACAO', 'COMUNICACAO', 'ADAPTACAO']
-};
-
-const JURISAGENT_FERRAMENTAS = {
-  RECUPERAR: 'recuperarTrechos',
-  REGISTRAR_TAREFAS: 'registrarTarefas',
-  REGISTRAR_AUDITORIA: 'registrar',
-  GERAR_RELATORIO: 'gerarRelatorio'
-};
-
-const DOCUMENTOS_BASE = {
-  DOC01: { caso: 'C001', data: '05/02/2026', localizador: 'DOC01 • Contrato fictício • 05/02/2026 • cláusula 3', trecho: 'A entrega está prevista para 15/03/2026.' },
-  DOC02: { caso: 'C001', data: '20/02/2026', localizador: 'DOC02 • Aditivo fictício • 20/02/2026 • cláusula 1', trecho: 'A data de entrega prevista na cláusula 3 do DOC01 passa a ser 22/03/2026. As demais cláusulas permanecem inalteradas.' },
-  DOC03: { caso: 'C001', data: '10/02/2026', localizador: 'DOC03 • Registro fictício • 10/02/2026 • item 1', trecho: 'Registro didático de transferência de R$ 4.000 da CONTRATANTE A à CONTRATADA B, com finalidade indicada como entrada. Não constitui comprovante bancário autêntico.' },
-  DOC04: { caso: 'C001', data: '15 e 23/03/2026', localizador: 'DOC04 • Correspondências fictícias • 15/03/2026 e 23/03/2026', trecho: 'Em 15/03/2026, o contratante relata receber versão incompleta. Em 23/03/2026, a contratada relata disponibilizar a versão completa em 22/03/2026, sem comprovar aceite.' },
-  DOC05: { caso: 'C001', data: '25/03/2026', localizador: 'DOC05 • Minuta fictícia • 25/03/2026 • item 1', trecho: 'Minuta interna solicita comprovação da disponibilização e procedimento de aceite. Não há registro de assinatura, envio ou recebimento.' },
-  DOC06: { caso: 'C001', data: 'Não informada', localizador: 'DOC06 • Relato fictício • data não informada', trecho: 'A CONTRATANTE A relata não ter formalizado aceite do serviço.' },
-  DOC07: { caso: 'C001', data: 'Lei 10.406/2002', localizador: 'DOC07 • Código Civil • art. 475', trecho: 'Base didática sobre inadimplemento e arts. 421, 422 e 476. Conferir redação oficial, vigência e incidência temporal.' },
-  DOC08: { caso: 'C001', data: '18/12/2017', localizador: 'DOC08 • STJ • REsp 1.636.692/RJ • DJe 18/12/2017', trecho: 'Decisão sobre promessas de compra e venda e adimplemento substancial. Não é o mesmo tipo contratual de C001 e não gera conclusão universal.' }
-};
+// Este arquivo contém o fluxo principal e ações que dependem da planilha ativa.
+// Configurações: src/config.gs
+// Dados didáticos: src/data.gs
 
 function onOpen() {
   SpreadsheetApp.getUi()
@@ -137,95 +114,9 @@ function analisarPedido() {
   SpreadsheetApp.getUi().alert('Análise concluída em modo ' + modo + '. Revise as tarefas na aba TAREFAS.');
 }
 
-function planejarTarefas(tarefas) {
-  if (!Array.isArray(tarefas) || tarefas.length === 0) {
-    throw new Error('O planejamento não produziu tarefas verificáveis.');
-  }
-
-  return tarefas.slice(0, JURISAGENT_CONFIG.MAX_TASKS).map(function(tarefa) {
-    return {
-      texto: String(tarefa.texto || '').trim(),
-      fontes: Array.isArray(tarefa.fontes) ? tarefa.fontes.slice(0, JURISAGENT_CONFIG.MAX_RECUPERACOES + 1) : []
-    };
-  }).filter(function(tarefa) { return tarefa.texto && tarefa.fontes.length; });
-}
-
-function criarRespostaSimulada(caso) {
-  return {
-    resposta: 'Análise preliminar C001: o DOC02 é o aditivo que altera a data pactuada de 15/03/2026 para 22/03/2026. DOC01 e DOC02 definem obrigações e ausência de critério detalhado de aceite não pode ser presumida. DOC03 registra uma transferência, mas não é comprovante bancário autêntico. DOC04 contém relatos divergentes e não prova, por si só, mora ou aceite. DOC05 é minuta sem prova de envio. DOC06 não possui data. DOC07 e DOC08 são fontes que exigem conferência oficial antes de qualquer uso. Esta resposta não decide responsabilidade ou inadimplemento.',
-    tarefas: [
-      { texto: 'Conferir a versão integral do contrato, aditivo e eventual cláusula de aceite.', fontes: ['DOC01', 'DOC02'] },
-      { texto: 'Obter evidência de entrega, disponibilidade do catálogo e formalização de aceite ou recusa.', fontes: ['DOC04', 'DOC06'] },
-      { texto: 'Localizar comprovação de envio da solicitação e confirmar a vigência do art. 475 do CC.', fontes: ['DOC05', 'DOC07'] }
-    ]
-  };
-}
-
-function analisarComAPI(caso, texto, contexto) {
-  const propriedades = PropertiesService.getUserProperties();
-  const chave = propriedades.getProperty('JURISAGENT_GEMINI_KEY');
-  const modelo = obterValorConfig('MODELO');
-
-  if (!chave || !modelo) throw new Error('Configure MODELO e a chave privada JURISAGENT_GEMINI_KEY antes do modo REAL.');
-
-  const contextoTexto = (contexto || []).map(function(d) {
-    return d.id + ' | ' + d.localizador + ' | ' + d.trecho;
-  }).join('\n');
-
-  const corpo = {
-    systemInstruction: { parts: [{ text: 'Você é um sistema de apoio jurídico didático. Use somente C001 e o contexto recuperado. Diferencie registro, alegação, inferência e não verificado. Não invente fatos nem execute atos externos. Não tome decisões definitivas. Organize até três tarefas com documentos-fonte.' }] },
-    contents: [{ role: 'user', parts: [{ text: 'Caso: ' + caso + '\nPedido: ' + texto + '\nContexto autorizado:\n' + contextoTexto }] }]
-  };
-
-  const resposta = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modelo) + ':generateContent?key=' + encodeURIComponent(chave), {
-    method: 'post',
-    contentType: 'application/json',
-    payload: JSON.stringify(corpo),
-    muteHttpExceptions: true
-  });
-
-  const codigo = resposta.getResponseCode();
-  if (codigo < 200 || codigo >= 300) {
-    registrar('API REAL', 'ERRO ' + codigo, 'Falha externa sem exposição de credenciais. Consulte TAREFAS antes de repetir.');
-    throw new Error('Falha na API Gemini (' + codigo + '). Não repita automaticamente.');
-  }
-
-  const dados = JSON.parse(resposta.getContentText());
-  const textoGerado = dados.candidates && dados.candidates[0] && dados.candidates[0].content && dados.candidates[0].content.parts ? dados.candidates[0].content.parts.map(function(p) { return p.text || ''; }).join('\n') : 'Resposta não disponível.';
-
-  return { resposta: textoGerado, tarefas: criarRespostaSimulada(caso).tarefas };
-}
-
-function recuperarTrechos(ids, caso) {
-  if (caso !== JURISAGENT_CONFIG.CASE_ID) throw new Error('Caso não autorizado.');
-  const lista = Array.isArray(ids) ? ids : [ids];
-  const encontrados = [];
-
-  lista.slice(0, 8).forEach(function(id) {
-    const chave = String(id || '').trim().toUpperCase();
-    if (DOCUMENTOS_BASE[chave]) encontrados.push({ id: chave, caso: caso, localizador: DOCUMENTOS_BASE[chave].localizador, data: DOCUMENTOS_BASE[chave].data, trecho: DOCUMENTOS_BASE[chave].trecho });
-  });
-
-  registrar('RECUPERAR', encontrados.length ? 'SUCESSO' : 'RECUSADO', 'IDs solicitados: ' + lista.join(', '));
-  return encontrados;
-}
-
-function registrarTarefas(tarefas, caso) {
-  if (caso !== JURISAGENT_CONFIG.CASE_ID) throw new Error('Caso não autorizado.');
-  if (!Array.isArray(tarefas) || tarefas.length === 0) throw new Error('Nenhuma tarefa fornecida.');
-  if (tarefas.length > JURISAGENT_CONFIG.MAX_TASKS) throw new Error('Máximo de três tarefas.');
-
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('TAREFAS');
-  sh.clearContents();
-  sh.appendRow(['ID', 'Caso', 'Texto', 'Fontes', 'Aprovação', 'Status', 'ID relatório']);
-
-  tarefas.forEach(function(t, i) {
-    sh.appendRow(['T' + String(i + 1).padStart(2, '0'), caso, t.texto, (t.fontes || []).join(', '), '', 'PENDENTE', '']);
-  });
-
-  registrar('REGISTRAR', 'SUCESSO', tarefas.length + ' tarefas pendentes criadas.');
-  return tarefas.length;
-}
+// Planejamento em src/modules/planejamento.gs
+// Raciocínio simulador em src/modules/raciocinio.gs
+// Recuperação em src/modules/acao.gs
 
 function gerarRelatorio() {
   const ui = SpreadsheetApp.getUi();

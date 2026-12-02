@@ -18,12 +18,36 @@ O projeto não pretende executar um agente jurídico autônomo. Ele demonstra co
 | Comunicação | Mostra respostas, estados e orientações na planilha e na interface do Apps Script. |
 | Aprendizado e adaptação | Os resultados são registrados e revisados por testes; o MVP não altera regras ou aprende automaticamente. |
 
-## Estrutura
+## Estrutura por responsabilidade
 
-- `src/JurisAgent.gs`: núcleo Apps Script com fluxo agêntico controlado.
-- `docs/ARQUITETURA.md`: componentes, fluxos, ferramentas, memória e limites.
-- `docs/GUIA_INSTALACAO.md`: configuração segura da planilha e execução.
-- `tests/MATRIZ_TESTES.md`: matriz de testes dos componentes e fronteiras.
+```text
+src/
+├── JurisAgent.gs             # Fluxo principal e integração com planilha
+├── config.gs                 # Configuração e limites
+├── data.gs                   # Documentos didáticos DOC01-DOC08
+└── modules/
+    ├── percepcao.gs          # Validação das entradas
+    ├── planejamento.gs       # Decomposição em tarefas
+    ├── memoria.gs            # Contexto curto da execução
+    ├── raciocinio.gs         # Resposta e regras didáticas
+    ├── acao.gs               # Recuperação e registro de tarefas
+    ├── comunicacao.gs        # Mensagens e estados
+    └── adaptacao.gs          # Propostas humanas de adaptação
+
+docs/
+├── README.md                 # Índice da documentação
+├── ARQUITETURA.md            # Arquitetura geral
+├── GUIA_INSTALACAO.md        # Instalação no Apps Script
+└── componentes/              # Um arquivo por componente IBM
+
+tests/
+├── MATRIZ_TESTES.md          # Casos consolidados
+└── casos/                    # Espaço para conjuntos específicos de testes
+
+dados/
+└── recursos/                 # Recursos de dados separados do código
+```
+
 - `appsscript.json`: configuração do projeto Apps Script.
 
 ## Instalação rápida
